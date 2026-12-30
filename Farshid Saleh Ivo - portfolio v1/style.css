@@ -624,13 +624,57 @@ button {
 }
 
 /* 7. Skills ---------------------------------------------------------------- */
+.skills-carousel {
+    --skills-pad: 24px;
+    position: relative;
+    margin-inline: calc(var(--skills-pad) * -1);
+}
+
+.skills-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px var(--skills-pad);
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(90deg, transparent 0, #000 var(--skills-pad), #000 calc(100% - var(--skills-pad)), transparent 100%);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--skills-pad), #000 calc(100% - var(--skills-pad)), transparent 100%);
+}
+
+.skills-viewport::-webkit-scrollbar {
+    display: none;
+}
+
+.skills-viewport:focus-visible {
+    outline-offset: -2px;
+    border-radius: 14px;
+}
+
+.skills-carousel.is-ready .skills-viewport {
+    overflow: hidden;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.skills-carousel.is-ready .skills-viewport.is-dragging {
+    cursor: grabbing;
+}
+
+.skills-viewport.is-dragging .skill {
+    user-select: none;
+}
+
 .skills {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    display: flex;
     gap: 12px;
+    width: max-content;
 }
 
 .skill {
+    flex: 0 0 auto;
+    min-width: 196px;
     display: flex;
     align-items: center;
     gap: 14px;
@@ -662,6 +706,57 @@ button {
 .skill__label {
     font-size: 14.5px;
     font-weight: 500;
+}
+
+.skills-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+    padding-inline: var(--skills-pad);
+}
+
+.skills-controls[hidden] {
+    display: none;
+}
+
+.skills-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: border-color 0.2s var(--ease), color 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.skills-toggle .icon {
+    font-size: 11px;
+}
+
+.skills-toggle__play {
+    display: none;
+}
+
+.skills-toggle.is-paused .skills-toggle__pause {
+    display: none;
+}
+
+.skills-toggle.is-paused .skills-toggle__play {
+    display: inline-block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .skills-toggle:hover {
+        border-color: var(--border-strong);
+        background: var(--surface);
+        color: var(--text);
+    }
 }
 
 /* 8. Channels -------------------------------------------------------------- */
@@ -1651,6 +1746,10 @@ body.is-locked {
         padding-top: 22px;
     }
 
+    .skills-carousel {
+        --skills-pad: 18px;
+    }
+
     .section {
         padding: 40px 0;
     }
@@ -1744,10 +1843,6 @@ body.is-locked {
         width: 100%;
     }
 
-    .skills {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .info-card h3 {
         padding-right: 34px;
         font-size: 28px;
@@ -1779,6 +1874,10 @@ body.is-locked {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    .skills-controls {
+        display: none;
     }
 
     *,

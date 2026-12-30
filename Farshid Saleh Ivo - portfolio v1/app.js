@@ -134,6 +134,268 @@
         load();
     }
 
+    /* Skills carousel ------------------------------------------------------ */
+    /* A sideways, infinite-loop strip: the skill pills are duplicated so the
+       track can scroll forever, while the user can still drag/scroll it by
+       hand. Motion pauses on hover, focus, drag and via the toggle, and is off
+       entirely for reduced-motion. */
+    const carousel = document.querySelector("[data-skills-carousel]");
+    if (carousel) {
+        const viewport = carousel.querySelector(".skills-viewport");
+        const track = carousel.querySelector(".skills");
+        const controls = carousel.querySelector("[data-skills-controls]");
+        const toggle = carousel.querySelector("[data-skills-toggle]");
+        const toggleLabel = carousel.querySelector("[data-skills-toggle-label]");
+
+        if (viewport && track) {
+            const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            const originals = Array.from(track.children);
+            let setWidth = 0;
+            let offset = 0;
+            let rafId = 0;
+            let lastTime = 0;
+            let userPaused = false;
+            let hovered = false;
+            let focused = false;
+            let dragging = false;
+            let pointerId = null;
+            let dragStartX = 0;
+            let dragStartOffset = 0;
+            let dragMoved = false;
+            const speed = 36; // px per second
+
+            const gapSize = () => {
+                const styles = window.getComputedStyle(track);
+                const g = parseFloat(styles.columnGap || styles.gap || "0");
+                return Number.isFinite(g) ? g : 0;
+            };
+
+            const measureSetWidth = () => {
+                const g = gapSize();
+                let w = 0;
+                for (let i = 0; i < originals.length; i += 1) {
+                    w += originals[i].getBoundingClientRect().width;
+                    if (i < originals.length - 1) w += g;
+                }
+                // include the gap between the last original and the first clone
+                return w + (originals.length ? g : 0);
+            };
+
+            const cloneItems = () => {
+                // remove previous clones
+                Array.from(track.querySelectorAll('[data-clone="true"]')).forEach((n) => n.remove());
+                setWidth = measureSetWidth();
+                if (!setWidth) return;
+                // enough copies to cover viewport twice for a seamless loop
+                const minWidth = viewport.clientWidth * 2 + setWidth;
+                let total = setWidth;
+                while (total < minWidth) {
+                    originals.forEach((item) => {
+                        const clone = item.cloneNode(true);
+                        clone.setAttribute("data-clone", "true");
+                        clone.setAttribute("aria-hidden", "true");
+                        clone.querySelectorAll("a, button, input, select, textarea, [tabindex]").forEach((el) => {
+                            el.setAttribute("tabindex", "-1");
+                        });
+                        track.appendChild(clone);
+                    });
+                    total += setWidth;
+                }
+                // one extra set gives breathing room during drag/wrap
+                originals.forEach((item) => {
+                    const clone = item.cloneNode(true);
+                    clone.setAttribute("data-clone", "true");
+                    clone.setAttribute("aria-hidden", "true");
+                    clone.querySelectorAll("a, button, input, select, textarea, [tabindex]").forEach((el) => {
+                        el.setAttribute("tabindex", "-1");
+                    });
+                    track.appendChild(clone);
+                });
+            };
+
+            const normalize = () => {
+                if (!setWidth) return;
+                // keep offset in [0, setWidth)
+                offset = ((offset % setWidth) + setWidth) % setWidth;
+            };
+
+            const render = () => {
+                normalize();
+                track.style.transform = "translate3d(" + (-offset) + "px,0,0)";
+            };
+
+            const isPaused = () => userPaused || hovered || focused || dragging || document.hidden || reduceMotion.matches;
+
+            const syncToggle = () => {
+                if (!toggle) return;
+                const paused = userPaused || reduceMotion.matches;
+                toggle.classList.toggle("is-paused", paused);
+                toggle.setAttribute("aria-pressed", paused ? "true" : "false");
+                toggle.setAttribute("aria-label", paused ? "Play skills carousel" : "Pause skills carousel");
+                if (toggleLabel) toggleLabel.textContent = paused ? "Play" : "Pause";
+            };
+
+            const stop = () => {
+                if (rafId) {
+                    window.cancelAnimationFrame(rafId);
+                    rafId = 0;
+                }
+                lastTime = 0;
+            };
+
+            const tick = (time) => {
+                if (isPaused()) {
+                    stop();
+                    return;
+                }
+                if (!lastTime) lastTime = time;
+                const dt = Math.min((time - lastTime) / 1000, 0.05);
+                lastTime = time;
+                offset += speed * dt;
+                render();
+                rafId = window.requestAnimationFrame(tick);
+            };
+
+            const play = () => {
+                if (isPaused() || rafId) return;
+                rafId = window.requestAnimationFrame(tick);
+            };
+
+            const refresh = () => {
+                const wasPaused = isPaused();
+                stop();
+                cloneItems();
+                render();
+                carousel.classList.toggle("is-ready", setWidth > viewport.clientWidth + 2);
+                if (!wasPaused) play();
+            };
+
+            // Pause button
+            if (toggle) {
+                toggle.addEventListener("click", () => {
+                    userPaused = !userPaused;
+                    syncToggle();
+                    if (userPaused) stop();
+                    else play();
+                });
+            }
+
+            // Hover / focus pause (but not the pause button itself changing state)
+            carousel.addEventListener("mouseenter", () => { hovered = true; stop(); });
+            carousel.addEventListener("mouseleave", () => { hovered = false; play(); });
+            carousel.addEventListener("focusin", () => { focused = true; stop(); });
+            carousel.addEventListener("focusout", (event) => {
+                if (!carousel.contains(event.relatedTarget)) {
+                    focused = false;
+                    play();
+                }
+            });
+
+            // Pointer drag to scroll manually
+            viewport.addEventListener("pointerdown", (event) => {
+                if (event.button !== 0) return;
+                dragging = true;
+                dragMoved = false;
+                pointerId = event.pointerId;
+                dragStartX = event.clientX;
+                dragStartOffset = offset;
+                stop();
+                viewport.classList.add("is-dragging");
+                viewport.setPointerCapture(event.pointerId);
+            });
+
+            viewport.addEventListener("pointermove", (event) => {
+                if (!dragging || event.pointerId !== pointerId) return;
+                const dx = event.clientX - dragStartX;
+                if (Math.abs(dx) > 3) dragMoved = true;
+                offset = dragStartOffset - dx;
+                render();
+            });
+
+            const endDrag = (event) => {
+                if (!dragging || (event && event.pointerId !== pointerId)) return;
+                dragging = false;
+                viewport.classList.remove("is-dragging");
+                if (pointerId !== null) {
+                    try { viewport.releasePointerCapture(pointerId); } catch (e) { /* ignore */ }
+                }
+                pointerId = null;
+                play();
+            };
+
+            viewport.addEventListener("pointerup", endDrag);
+            viewport.addEventListener("pointercancel", endDrag);
+
+            // Prevent native link-drag/selection weirdness when dragging
+            viewport.addEventListener("dragstart", (event) => { if (dragging) event.preventDefault(); });
+
+            // Keep keyboard scrolling working on the focusable viewport
+            viewport.addEventListener("keydown", (event) => {
+                if (event.key === "ArrowRight") {
+                    offset += 120;
+                    render();
+                    event.preventDefault();
+                } else if (event.key === "ArrowLeft") {
+                    offset -= 120;
+                    render();
+                    event.preventDefault();
+                }
+            });
+
+            // Wheel/trackpad horizontal intent
+            viewport.addEventListener("wheel", (event) => {
+                const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : 0;
+                if (!delta) return;
+                offset += delta;
+                render();
+                stop();
+                play();
+                event.preventDefault();
+            }, { passive: false });
+
+            document.addEventListener("visibilitychange", () => {
+                if (document.hidden) stop();
+                else play();
+            });
+
+            const onMotionChange = () => {
+                syncToggle();
+                if (reduceMotion.matches) {
+                    stop();
+                } else {
+                    play();
+                }
+            };
+            if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", onMotionChange);
+            else if (reduceMotion.addListener) reduceMotion.addListener(onMotionChange);
+
+            window.addEventListener("resize", () => {
+                // keep relative position stable across resize
+                const ratio = setWidth ? offset / setWidth : 0;
+                refresh();
+                if (setWidth) {
+                    offset = ratio * setWidth;
+                    render();
+                }
+            });
+
+            // Init
+            if (controls) controls.hidden = reduceMotion.matches;
+            syncToggle();
+            refresh();
+            if (!reduceMotion.matches) play();
+
+            // Remeasure once fonts settle (pill widths can shift).
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    const ratio = setWidth ? offset / setWidth : 0;
+                    refresh();
+                    if (setWidth) { offset = ratio * setWidth; render(); }
+                }).catch(() => { /* ignore */ });
+            }
+        }
+    }
+
     /* Memorial notice ------------------------------------------------------ */
     /* Shown once a week, as on the previous site. Dismissing it stores the
        timestamp; the close button, Escape and a click on the backdrop all
