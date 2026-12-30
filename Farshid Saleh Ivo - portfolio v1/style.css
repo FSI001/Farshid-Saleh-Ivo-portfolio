@@ -1,11 +1,32 @@
 /* ==========================================================================
    Farshid Saleh Ivo — portfolio
-   1. Tokens        6. Sections       11. Contact
-   2. Base          7. Skills         12. Footer
-   3. Header/nav    8. Channels       13. Memorial notice
-   4. Buttons       9. Reviews        14. 404
-   5. Hero          10. Equipment     15. Responsive
+   0. Fonts         1. Tokens        6. Sections      11. Contact
+   2. Base          7. Skills        12. Footer       13. Memorial notice
+   3. Header/nav    8. Channels      14. 404
+   4. Buttons       9. Reviews       15. Responsive
+   5. Hero          10. Equipment
    ========================================================================== */
+
+/* 0. Fonts ----------------------------------------------------------------- */
+/* Self-hosted variable fonts, latin subset only (SIL OFL, see fonts/OFL-*.txt).
+   Every page preloads them, so no third-party request is made. */
+@font-face {
+    font-family: "Handjet";
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url("fonts/handjet-latin-wght.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+    src: url("fonts/inter-latin-wght.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 /* 1. Tokens ---------------------------------------------------------------- */
 :root {
@@ -144,6 +165,26 @@ button {
     clip: rect(0 0 0 0);
     white-space: nowrap;
     border: 0;
+}
+
+/* Inline SVG icons (Font Awesome Free paths, see README) -------------------- */
+/* Each page carries a hidden sprite at the top of <body>; icons take their
+   colour from the surrounding text and size at 1em. */
+.icon-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    flex: 0 0 auto;
+    fill: currentColor;
+    vertical-align: -0.125em;
+    overflow: hidden;
 }
 
 .wrap {
@@ -314,7 +355,7 @@ button {
         color 0.2s var(--ease);
 }
 
-.btn i {
+.btn .icon {
     font-size: 12px;
     transition: transform 0.2s var(--ease);
 }
@@ -323,7 +364,7 @@ button {
     transform: translateY(-2px);
 }
 
-.btn:hover i {
+.btn:hover .icon {
     transform: translate(2px, -2px);
 }
 
@@ -350,10 +391,6 @@ button {
 .btn--sm {
     padding: 9px 16px;
     font-size: 13px;
-}
-
-.btn--block {
-    width: 100%;
 }
 
 /* 5. Hero ------------------------------------------------------------------ */
@@ -440,7 +477,7 @@ button {
     gap: 9px;
 }
 
-.hero__availability i {
+.hero__availability .icon {
     color: var(--text-muted);
     font-size: 13px;
 }
@@ -515,10 +552,6 @@ button {
 /* 6. Sections -------------------------------------------------------------- */
 .section {
     padding: 56px 0;
-}
-
-.section--tight {
-    padding: 24px 0 56px;
 }
 
 .section-head {
@@ -815,16 +848,13 @@ button {
     transition: border-color 0.25s var(--ease), background 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
-.review::before {
-    content: "\f10e";
+.review__mark {
     position: absolute;
     top: 26px;
     right: 30px;
+    width: 34px;
+    height: 34px;
     color: rgba(255, 212, 59, 0.16);
-    font-family: "Font Awesome 6 Free";
-    font-weight: 900;
-    font-size: 34px;
-    line-height: 1;
     pointer-events: none;
 }
 
@@ -876,7 +906,7 @@ button {
     font-size: 12.5px;
 }
 
-.review__meta i {
+.review__meta .icon {
     font-size: 10px;
 }
 
@@ -939,7 +969,7 @@ button {
     font-size: 12.5px;
 }
 
-.review__verified i {
+.review__verified .icon {
     color: var(--accent);
     font-size: 13px;
 }
@@ -964,19 +994,13 @@ button {
     text-decoration-color: var(--accent);
 }
 
-.reviews__more i {
+.reviews__more .icon {
     margin-left: 4px;
     color: var(--text-dim);
     font-size: 10px;
 }
 
 /* 10. Equipment ------------------------------------------------------------ */
-.products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 20px;
-}
-
 .product-card {
     position: relative;
     display: flex;
@@ -1076,7 +1100,7 @@ button {
     transition: background 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
-.product-card__btn i {
+.product-card__btn .icon {
     font-size: 11px;
     transition: transform 0.2s var(--ease);
 }
@@ -1087,7 +1111,7 @@ button {
     color: var(--accent);
 }
 
-.product-card__btn:hover i {
+.product-card__btn:hover .icon {
     transform: translate(2px, -2px);
 }
 
@@ -1161,7 +1185,7 @@ button {
     color: var(--text);
 }
 
-.disclaimer summary i:first-child {
+.disclaimer summary .icon:first-child {
     color: var(--text-dim);
     font-size: 14px;
 }
@@ -1229,8 +1253,16 @@ button {
     text-transform: uppercase;
 }
 
+.form-optional {
+    color: var(--text-dim);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: none;
+}
+
 .form-field input,
-.form-field textarea {
+.form-field textarea,
+.form-field select {
     width: 100%;
     padding: 13px 15px;
     border: 1px solid var(--border);
@@ -1244,6 +1276,10 @@ button {
     transition: border-color 0.2s var(--ease), background 0.2s var(--ease);
 }
 
+.form-field select {
+    cursor: pointer;
+}
+
 .form-field textarea {
     min-height: 150px;
     resize: vertical;
@@ -1255,12 +1291,14 @@ button {
 }
 
 .form-field input:hover,
-.form-field textarea:hover {
+.form-field textarea:hover,
+.form-field select:hover {
     border-color: var(--border-strong);
 }
 
 .form-field input:focus,
-.form-field textarea:focus {
+.form-field textarea:focus,
+.form-field select:focus {
     border-color: var(--accent);
     background: #0d0d0f;
 }
@@ -1376,7 +1414,7 @@ button {
     color: var(--text);
 }
 
-.aside-list i {
+.aside-list .icon {
     width: 18px;
     color: var(--accent);
     font-size: 14px;
@@ -1706,10 +1744,6 @@ body.is-locked {
 
     .page-head {
         padding: 48px 0 34px;
-    }
-
-    .products-grid {
-        grid-template-columns: minmax(0, 1fr);
     }
 
     .product-card--feature {

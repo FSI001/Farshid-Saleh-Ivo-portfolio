@@ -155,10 +155,14 @@
         const isDue = () => Date.now() - lastShown() > ONE_WEEK;
 
         let returnFocusTo = null;
+        /* Everything behind the dialog goes inert while it is open, so focus
+           and screen readers stay inside it. */
+        const background = document.querySelectorAll(".skip-link, .site-header, main, .site-footer");
 
         const closePopup = () => {
             popup.classList.remove("is-open");
             document.body.classList.remove("is-locked");
+            background.forEach((el) => { el.inert = false; });
             window.setTimeout(() => {
                 popup.hidden = true;
             }, 300);
@@ -169,6 +173,7 @@
             returnFocusTo = document.activeElement;
             popup.hidden = false;
             document.body.classList.add("is-locked");
+            background.forEach((el) => { el.inert = true; });
             void popup.offsetWidth; /* let the fade-in transition run */
             popup.classList.add("is-open");
             if (closeBtn) closeBtn.focus();

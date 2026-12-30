@@ -8,13 +8,13 @@
     <meta name="author" content="Farshid Saleh Ivo">
     <meta name="theme-color" content="#0a0a0b">
     <meta name="robots" content="index, follow">
-    <link rel="canonical" href="https://farshidsalehivo.netlify.app/contactme.html">
+    <link rel="canonical" href="https://farshidsalehivo.netlify.app/contactme">
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Farshid Saleh Ivo">
     <meta property="og:title" content="Contact — Farshid Saleh Ivo">
     <meta property="og:description" content="Got a project in mind? Send a message about a website, video or design project.">
-    <meta property="og:url" content="https://farshidsalehivo.netlify.app/contactme.html">
+    <meta property="og:url" content="https://farshidsalehivo.netlify.app/contactme">
     <meta property="og:image" content="https://farshidsalehivo.netlify.app/images/og-cover.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -28,15 +28,20 @@
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
     <link rel="manifest" href="site.webmanifest">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Handjet:wght@400..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="style.css">
-    <script src="app.js" defer></script>
+    <!-- Fonts & styles (all self-hosted) -->
+    <link rel="preload" href="fonts/handjet-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=20261230">
+    <script src="app.js?v=20261230" defer></script>
 </head>
 <body>
+    <!-- Icon sprite: Font Awesome Free 6.5.2 paths (CC BY 4.0, https://fontawesome.com/license/free) -->
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+        <symbol id="i-arrow-right" viewBox="0 0 448 512"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></symbol>
+        <symbol id="i-arrow-up-right-from-square" viewBox="0 0 512 512"><path d="M320 0c-17.7 0-32 14.3-32 32s14.3 32 32 32h82.7L201.4 265.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L448 109.3V192c0 17.7 14.3 32 32 32s32-14.3 32-32V32c0-17.7-14.3-32-32-32H320zM80 32C35.8 32 0 67.8 0 112V432c0 44.2 35.8 80 80 80H400c44.2 0 80-35.8 80-80V320c0-17.7-14.3-32-32-32s-32 14.3-32 32V432c0 8.8-7.2 16-16 16H80c-8.8 0-16-7.2-16-16V112c0-8.8 7.2-16 16-16H192c17.7 0 32-14.3 32-32s-14.3-32-32-32H80z"/></symbol>
+        <symbol id="i-youtube" viewBox="0 0 576 512"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/></symbol>
+        <symbol id="i-camera" viewBox="0 0 512 512"><path d="M149.1 64.8L138.7 96H64C28.7 96 0 124.7 0 160V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V160c0-35.3-28.7-64-64-64H373.3L362.9 64.8C356.4 45.2 338.1 32 317.4 32H194.6c-20.7 0-39 13.2-45.5 32.8zM256 192a96 96 0 1 1 0 192 96 96 0 1 1 0-192z"/></symbol>
+    </svg>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
@@ -82,26 +87,38 @@
 
                     <div class="form-field">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+                        <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" aria-describedby="formNote" required>
                     </div>
 
                     <div class="form-field">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" required>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" inputmode="email" aria-describedby="formNote" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="projectType">Project type <span class="form-optional">(optional)</span></label>
+                        <select id="projectType" name="project_type" aria-describedby="formNote">
+                            <option value="">Choose one…</option>
+                            <option value="Website">Website</option>
+                            <option value="Video editing">Video editing</option>
+                            <option value="Graphic design">Graphic design</option>
+                            <option value="Game testing">Game testing</option>
+                            <option value="Something else">Something else</option>
+                        </select>
                     </div>
 
                     <div class="form-field">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="6" placeholder="What are you building? Include a budget or deadline if you have one." required></textarea>
+                        <textarea id="message" name="message" rows="6" placeholder="What are you building? Include a budget or deadline if you have one." aria-describedby="formNote" required></textarea>
                     </div>
 
-                    <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+                    <div class="form-status" id="formStatus" role="status" aria-live="polite" aria-atomic="true"></div>
 
                     <div class="form-footer">
                         <button type="submit" class="btn btn--accent" id="submitBtn">
-                            Send message <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                            Send message <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-right"></use></svg>
                         </button>
-                        <p class="form-note">Handled by Formspree. Your details are only used to reply.</p>
+                        <p class="form-note" id="formNote">Handled by Formspree. Your details are only used to reply.</p>
                     </div>
                 </form>
 
@@ -111,7 +128,7 @@
                         <p>You can hire me directly through my Fiverr profile — that's where all my gigs live.</p>
                         <p class="aside-card__cta">
                             <a class="btn btn--ghost" href="https://www.fiverr.com/yoyofsi?public_mode=true" target="_blank" rel="noopener">
-                                See my gigs <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                                See my gigs <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-arrow-up-right-from-square"></use></svg>
                             </a>
                         </p>
                     </div>
@@ -122,19 +139,19 @@
                         <ul class="aside-list">
                             <li>
                                 <a href="https://www.youtube.com/@yoyoFSI?app=desktop" target="_blank" rel="noopener">
-                                    <i class="fa-brands fa-youtube" aria-hidden="true"></i> yoyoFSI
+                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-youtube"></use></svg> yoyoFSI
                                     <span>YouTube</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="https://www.youtube.com/@cheetota" target="_blank" rel="noopener">
-                                    <i class="fa-brands fa-youtube" aria-hidden="true"></i> realfsi
+                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-youtube"></use></svg> realfsi
                                     <span>YouTube</span>
                                 </a>
                             </li>
                             <li>
                                 <a href="equipment.html">
-                                    <i class="fa-solid fa-camera" aria-hidden="true"></i> My equipment
+                                    <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-camera"></use></svg> My equipment
                                     <span>Gear</span>
                                 </a>
                             </li>
