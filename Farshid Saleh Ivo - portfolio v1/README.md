@@ -80,7 +80,7 @@ Netlify → Domain management. `images/og-cover.jpg` also has the URL printed on
   and external fonts/icons will be blocked. The one exception is the JSON-LD
   block in `index.html`.
 - **Cache busting:** `style.css` and `app.js` are linked as
-  `style.css?v=20261230` / `app.js?v=20261230` in all four pages, and Netlify
+  `style.css?v=20261230b` / `app.js?v=20261230b` in all four pages, and Netlify
   caches them for an hour. When you change either file, bump that date in all
   four pages (`index.html`, `equipment.html`, `contactme.html`, `404.html`) so
   returning visitors get the new version straight away.
